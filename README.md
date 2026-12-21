@@ -22,15 +22,19 @@ The default interface language is **Persian (فارسی)** with a fully mirrored
 
 - **96 drag-and-drop blocks** in 9 categories: Motion (17), Looks (14), Sound (6), Events (6), Control (11), Sensing (10), Operators (18), Variables (5), Pen (9)
 - Multiple sprites + Stage, built-in sprite library, image upload, sprite import/export (`.sprite.json`)
-- Built-in paint editor: brush, eraser, line, rectangle, oval, flood fill, color picker, undo
+- Built-in paint editor: brush, eraser, line, rectangle, oval, flood fill, color picker, **text tool, select & move, flip horizontal/vertical, set costume rotation center, canvas zoom**, undo
 - Speech bubbles, ask & answer, on-stage variable monitors, message broadcasting
 - Green flag / stop all, turbo mode, small / large / full-screen stage
+- **Debugger** — pause & step buttons in the stage header (next to the green flag): pause all running scripts, then execute them **one block at a time** (step); while paused, the currently running block keeps its yellow glow and waiting blocks stay frozen (timers and glides freeze too)
+- **Block help** — right-click any block in the workspace → *Help*: shows the block itself, its category and type, a plain-language description and a usage example — in Persian or English, following the UI language
+- **Standalone HTML export** — File → *Export as HTML (standalone player)* saves the whole project as one self-contained web page that plays the project **without the editor** (green flag, stop, pause, step, full-screen) — perfect for class presentations
 - **Backpack** — save blocks for reuse; persists on the device
 - Two ready-made example projects (File → Examples)
 
 ### Editor
 
 - Undo / redo, zoom (buttons or `Ctrl` + mouse wheel), block cleanup, comments, right-click context menus
+- Block reference via right-click → *Help* (bilingual, with examples)
 - Autosave to browser storage; save / load projects as `.json` files
 
 ### Languages & layout
@@ -39,18 +43,27 @@ The default interface language is **Persian (فارسی)** with a fully mirrored
 - Persian is the default, with complete right-to-left mirroring of every UI element
 - The Edit menu is available both as a dropdown and as quick icons in the top bar
 
+### Mobile & tablets
+
+- On screens narrower than ~900 px the layout stacks vertically: stage on top, code area in the middle, block palette at the bottom
+- The category tabs become a horizontal chip row, and every panel (stage, sprites, blocks) is **collapsible** with one tap on its ▾ button
+- Touch-friendly targets on the stage (drag sprites, click hats)
+
 ### Technical
 
-- The whole application is **one self-contained `index.html`** (~190 KB)
+- The whole application is **one self-contained `index.html`** (~250 KB)
 - **No server, no installation, no internet connection, no build step**
 - Vanilla HTML/CSS/JS — no frameworks, no external libraries
-- Runs in any modern desktop browser
+- Runs in any modern desktop or mobile browser
+- Exported player pages are single self-contained `.html` files too — same engine, zero editor UI
 
 ## Run it
 
 1. **Just open it** — download `index.html` and double-click it. That's all.
 2. **Local server** (optional): `python3 -m http.server 8000` → http://localhost:8000
 3. **Online** — deploy on GitHub Pages, see below.
+
+Exported player pages (File → *Export as HTML*) open the same way — just double-click the downloaded `.html` file.
 
 ## Deploy to GitHub Pages
 

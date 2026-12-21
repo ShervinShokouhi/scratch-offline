@@ -328,6 +328,87 @@ button{font-family:inherit}
   border:1px solid #E8C766; padding:1px 7px; border-radius:8px; white-space:nowrap}
 #right.smallstage{width:250px; flex:0 0 250px; min-width:250px}
 #right.smallstage #stage-box{max-width:232px}
+/* ================= debugger ================= */
+#btn-pause.on{background:#FFE9A8; border-color:#E8C766}
+.stbtn.dim{opacity:.4}
+#paused-badge{font-size:9px; font-weight:900; letter-spacing:.5px; color:#8A5A00; background:#FFE9A8;
+  border:1px solid #E8C766; padding:1px 7px; border-radius:8px; white-space:nowrap}
+/* ================= block help ================= */
+.help-block-wrap{display:flex; flex-direction:column; align-items:flex-start; gap:3px;
+  background:#F7FAFF; border:1px solid #EDF0F7; border-radius:8px; padding:12px; margin:4px 0 10px;
+  overflow-x:auto; direction:ltr}
+.rtl .help-block-wrap{direction:rtl}
+.help-block-wrap .stack{min-height:16px}
+.help-meta{display:flex; gap:8px; align-items:center; margin:0 0 8px; flex-wrap:wrap}
+.help-chip{font-size:10px; font-weight:800; color:#fff; border-radius:10px; padding:2px 10px; white-space:nowrap}
+.help-cat{font-size:10.5px; font-weight:700; color:#9AA0B4}
+.help-sec{font-size:10.5px; font-weight:800; color:#9AA0B4; text-transform:uppercase; letter-spacing:.4px; margin:8px 0 4px}
+.help-desc{font-size:13.5px; line-height:1.7; color:#575E75}
+.help-ex{font-size:12.5px; line-height:1.7; color:#575E75; background:#FFF9E3; border:1px solid #F0E3AC;
+  border-radius:8px; padding:8px 12px}
+/* ================= paint editor additions ================= */
+.paint-wrap{position:relative}
+.sel-box{position:absolute; border:1.5px dashed #4C97FF; background:rgba(76,151,255,.12);
+  pointer-events:none; display:none; z-index:3}
+.center-mark{position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; pointer-events:none;
+  display:none; z-index:3}
+.center-mark::before, .center-mark::after{content:''; position:absolute; background:#EC5959}
+.center-mark::before{left:10px; top:0; width:2px; height:22px}
+.center-mark::after{top:10px; left:0; height:2px; width:22px}
+.center-mark span{position:absolute; left:26px; top:3px; font-size:9px; font-weight:700; color:#EC5959; white-space:nowrap}
+.ptext-in{position:absolute; z-index:4; border:1.5px dashed #4C97FF; background:rgba(255,255,255,.95);
+  border-radius:5px; padding:2px 7px; font:inherit; font-size:13px; font-weight:600; color:#575E75;
+  outline:none; min-width:80px; text-align:center; unicode-bidi:plaintext; box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#pt-zval{min-width:44px; text-align:center}
+/* ================= exported player mode ================= */
+body.player #topbar, body.player #left, body.player #center, body.player #sprite-panel{display:none!important}
+body.player #main{padding:0; gap:0}
+body.player #right{width:100%; max-width:none; min-width:0; flex:1 1 auto; gap:0}
+body.player #stage-panel{flex:1 1 auto; display:flex; flex-direction:column; border-radius:0; box-shadow:none}
+body.player #stage-outer{flex:1 1 auto; display:flex; align-items:center; justify-content:center; padding:8px}
+body.player #stage-box{max-width:min(100%, calc((100vh - 56px)*4/3))}
+/* ================= mobile: collapsible panels ================= */
+#left-head, .m-fold, .m-fold-st, .m-fold-sp{display:none}
+@media (max-width:900px){
+  #app{height:100dvh}
+  #topbar{gap:6px; padding:0 8px; height:40px; flex:0 0 40px}
+  #main{flex-direction:column; padding:5px; gap:5px; min-height:0}
+  #right{order:0; width:100%; flex:0 0 auto; min-width:0}
+  #center{order:1; flex:1 1 auto; min-width:0; min-height:110px}
+  #left{order:2; width:100%; flex:0 0 auto; flex-direction:column}
+  #left-head{display:flex; align-items:center; gap:8px; padding:5px 10px; color:#575E75; font-weight:700;
+    font-size:11px; flex:0 0 auto}
+  #left-head .grow{flex:1}
+  #cattabs{flex-direction:row; width:100%; flex:0 0 auto; overflow-x:auto; overflow-y:hidden;
+    border-right:0; border-bottom:1px solid #EDF0F7; padding:4px 5px}
+  .rtl #cattabs{border-left:0; border-right:0; border-bottom:1px solid #EDF0F7}
+  .cattab{flex:1 0 54px}
+  #palette{max-height:38vh; touch-action:pan-y}
+  #stage-outer{padding:0 5px 5px}
+  #sprite-list{max-height:96px}
+  #tabsbar{overflow-x:auto}
+  .m-fold, .m-fold-st, .m-fold-sp{display:flex; align-items:center; justify-content:center;
+    border:none; background:#F0F4FF; border-radius:5px; color:#575E75; cursor:pointer; padding:0;
+    transition:transform .18s ease}
+  .m-fold{width:26px; height:22px; font-size:11px; font-weight:700}
+  .m-fold-st{width:30px; height:26px; font-size:11px; font-weight:700; margin-inline-start:4px}
+  .m-fold-sp{width:24px; height:22px; font-size:11px; font-weight:700}
+  #stage-panel.collapsed #stage-outer{display:none}
+  #stage-panel.collapsed .m-fold-st{transform:rotate(180deg)}
+  #sprite-panel.collapsed :is(#sprite-list,#sprite-info){display:none}
+  #sprite-panel.collapsed .m-fold-sp{transform:rotate(180deg)}
+  #left.collapsed #palette{display:none}
+  #left.collapsed #left-head{border-bottom:0}
+  #left.collapsed .m-fold{transform:rotate(180deg)}
+}
+@media (max-width:640px){
+  .logo b{display:none}
+  #backdrop-label{display:none}
+  #projname{width:110px}
+  #sprite-info{gap:5px}
+  #sprite-info label{font-size:8.5px}
+  .paint-bar{gap:4px}
+}
 /* ================= language / RTL ================= */
 .rtl{font-family:Tahoma,'Segoe UI','Noto Naskh Arabic','Vazirmatn',Arial,sans-serif}
 /* topbar edit icons + language switch */
@@ -382,6 +463,7 @@ button{font-family:inherit}
   </header>
   <div id="main">
     <div id="left">
+      <div id="left-head"><span data-i18n="m_blocks">Blocks</span><span class="grow"></span><button class="m-fold" id="fold-left" data-i18n-title="m_fold" title="Collapse / expand panel">&#9662;</button></div>
       <div id="cattabs"></div>
       <div id="palette"><div id="palette-inner"></div></div>
     </div>
@@ -414,12 +496,16 @@ button{font-family:inherit}
         <div id="stage-header">
           <button class="stbtn" id="btn-flag" data-i18n-title="go_title" title="Go (start scripts)"></button>
           <button class="stbtn" id="btn-stop" data-i18n-title="stop_title" title="Stop all scripts"></button>
+          <button class="stbtn" id="btn-pause" data-i18n-title="dbg_pause" title="Pause execution"></button>
+          <button class="stbtn dim" id="btn-step" data-i18n-title="dbg_step" title="Run one block (step)"></button>
           <button class="stbtn" id="btn-stage-small" data-i18n-title="small_stage" title="Small stage"><svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="#575E75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button class="stbtn" id="btn-stage-large" data-i18n-title="large_stage" title="Large stage"><svg viewBox="0 0 24 24"><path d="M4 4h5v5M20 4h-5v5M4 20h5v-5M20 20h-5v-5" fill="none" stroke="#575E75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button class="stbtn" id="btn-fullscreen" data-i18n-title="fullscreen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#575E75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <span class="grow"></span>
           <span id="turbo-badge" class="hidden">TURBO</span>
+          <span id="paused-badge" class="hidden" data-i18n="paused">PAUSED</span>
           <span id="backdrop-label">backdrop1</span>
+          <button class="m-fold-st" id="fold-stage" data-i18n-title="m_fold" title="Collapse / expand panel">&#9662;</button>
         </div>
         <div id="stage-outer">
           <div id="stage-box">
@@ -434,7 +520,7 @@ button{font-family:inherit}
         </div>
       </div>
       <div id="sprite-panel">
-        <div id="sprite-panel-head"><span data-i18n="sprite">Sprite</span><span class="grow"></span><button id="btn-addsprite" data-i18n-title="choose_sprite" title="Choose a sprite">+</button></div>
+        <div id="sprite-panel-head"><span data-i18n="sprite">Sprite</span><span class="grow"></span><button id="btn-addsprite" data-i18n-title="choose_sprite" title="Choose a sprite">+</button><button class="m-fold-sp" id="fold-sprites" data-i18n-title="m_fold" title="Collapse / expand panel">&#9662;</button></div>
         <div id="sprite-list"></div>
         <div id="sprite-info">
           <label><span data-i18n="info_name">Name</span> <input type="text" id="in-name"></label>
@@ -569,7 +655,16 @@ const STRINGS = {
     cmt_min: 'Minimize / expand', cmt_del: 'Delete comment', cmt_ph: 'Write a comment...',
     err_img: 'Could not load that image.', err_proj: 'Could not load project: ',
     err_sprite: 'Could not import sprite: ',
-    err_autosave: 'Autosave failed: browser storage is full. Use File > Save to your computer to keep your work.'
+    err_autosave: 'Autosave failed: browser storage is full. Use File > Save to your computer to keep your work.',
+    dbg_pause: 'Pause execution', dbg_resume: 'Resume execution',
+    dbg_step: 'Run one block (step)', paused: 'PAUSED',
+    c_help: 'Help', h_desc: 'What it does', h_ex: 'Example',
+    m_expthtml: 'Export as HTML (standalone player)',
+    m_blocks: 'Blocks', m_fold: 'Collapse / expand panel',
+    pt_text: 'Text', pt_select: 'Select', pt_fliph: 'Flip horizontally', pt_flipv: 'Flip vertically',
+    pt_center: 'Set center', pt_zoomin: 'Zoom in', pt_zoomout: 'Zoom out', pt_zoomreset: 'Reset zoom',
+    pt_center_hint: 'Center tool: click on the picture to set the rotation center of the costume.',
+    pt_sel_hint: 'Select tool: drag a box around part of the picture, then drag inside the box to move it.'
   },
   fa: {
     title: 'اسکرچ — محیط برنامه‌نویسی آفلاین',
@@ -614,7 +709,16 @@ const STRINGS = {
     cmt_min: 'کوچک/بزرگ کردن', cmt_del: 'حذف یادداشت', cmt_ph: 'یادداشت خود را بنویسید...',
     err_img: 'آن تصویر بارگذاری نشد.', err_proj: 'بارگذاری پروژه ممکن نشد: ',
     err_sprite: 'وارد کردن اسپرایت ممکن نشد: ',
-    err_autosave: 'ذخیرهٔ خودکار ناموفق بود: حافظهٔ مرورگر پر است. برای حفظ کارتان از منوی پرونده > «ذخیره در رایانه» استفاده کنید.'
+    err_autosave: 'ذخیرهٔ خودکار ناموفق بود: حافظهٔ مرورگر پر است. برای حفظ کارتان از منوی پرونده > «ذخیره در رایانه» استفاده کنید.',
+    dbg_pause: 'توقف موقت اجرا', dbg_resume: 'ادامهٔ اجرا',
+    dbg_step: 'اجرای یک بلوک (قدم‌به‌قدم)', paused: 'متوقف',
+    c_help: 'راهنما', h_desc: 'این بلوک چه می‌کند', h_ex: 'مثال',
+    m_expthtml: 'خروجی HTML (پخش‌کنندهٔ مستقل)',
+    m_blocks: 'بلوک‌ها', m_fold: 'جمع/باز کردن پنل',
+    pt_text: 'متن', pt_select: 'انتخاب', pt_fliph: 'قرینهٔ افقی', pt_flipv: 'قرینهٔ عمودی',
+    pt_center: 'تعیین مرکز', pt_zoomin: 'بزرگ‌نمایی', pt_zoomout: 'کوچک‌نمایی', pt_zoomreset: 'بازنشانی بزرگ‌نمایی',
+    pt_center_hint: 'ابزار مرکز: روی تصویر کلیک کنید تا مرکز چرخش لباس همان‌جا تعیین شود.',
+    pt_sel_hint: 'ابزار انتخاب: دور بخشی از تصویر یک کادر بکشید، سپس داخل کادر را بکشید تا جابه‌جا شود.'
   }
 };
 /* Persian block-label fragments (display only; ops & values stay canonical) */
@@ -791,6 +895,7 @@ function applyLangFull() {
   renderBackpack();
   updateBackdropLabel();
   syncTopbarIcons();
+  try { if (typeof rt !== 'undefined' && typeof setPaused === 'function') setPaused(!!rt.paused); } catch (e) {}
 }
 
 /* ---------- icons ---------- */
@@ -798,6 +903,9 @@ const ICONS = {
   flag: '<svg viewBox="0 0 24 24"><path d="M5 2.5v19" stroke="#575E75" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M6.2 3.4c3.6-1.9 6 1.1 9.6-.4v9.6c-3.6 1.5-6-1.5-9.6.4z" fill="#4CBF56" stroke="#3B9B41" stroke-width=".9"/></svg>',
   flagB: '<svg viewBox="0 0 16 16"><path d="M3.4 1.1v13.8" stroke="#455975" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M4.5 2.2c2.9-1.5 4.9 1.2 7.8-.2v8.9c-2.9 1.4-4.9-1.3-7.8.2z" fill="#4CBF56" stroke="#3D9D42" stroke-width=".7"/></svg>',
   stop: '<svg viewBox="0 0 24 24"><polygon points="8.2,3.5 15.8,3.5 20.5,8.2 20.5,15.8 15.8,20.5 8.2,20.5 3.5,15.8 3.5,8.2" fill="#EC5959" stroke="#B74848" stroke-width="1.3"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><rect x="6.6" y="5" width="4" height="14" rx="1.2" fill="#575E75"/><rect x="13.4" y="5" width="4" height="14" rx="1.2" fill="#575E75"/></svg>',
+  resume: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.2-6.5z" fill="#4CBF56" stroke="#3B9B41" stroke-width=".9"/></svg>',
+  step: '<svg viewBox="0 0 24 24"><path d="M6.5 5.5v13l9-6.5z" fill="#575E75"/><rect x="17.2" y="5.5" width="2.7" height="13" rx="1.1" fill="#575E75"/></svg>',
   turnRight: '<svg viewBox="0 0 16 16"><path d="M2 5h8a3 3 0 0 1 3 3v1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M10.5 8.2l3-1.5.6 3.4z" fill="#fff"/></svg>',
   turnLeft: '<svg viewBox="0 0 16 16"><path d="M14 5H6a3 3 0 0 0-3 3v1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M5.5 8.2L2.5 6.7l-.6 3.4z" fill="#fff"/></svg>',
   trash: '<svg viewBox="0 0 16 16"><path d="M3 4h10M6 4V2.5h4V4M4 4l.8 9h6.4L12 4" fill="none" stroke="#575E75" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 6.5v4M9.5 6.5v4" stroke="#575E75" stroke-width="1.2"/></svg>'
@@ -2019,6 +2127,7 @@ document.addEventListener('contextmenu', e => {
     e.preventDefault();
     const inst = INSTANCES.get(bEl.dataset.inst);
     const items = [
+      { label: t('c_help'), fn: () => showBlockHelp(inst.op) },
       { label: t('c_duplicate'), fn: () => dupFrom(inst) },
       { label: t('c_copy'), fn: () => copyBlockChain(inst) },
       { label: t('c_bp'), fn: () => bpAdd(inst) },
@@ -2038,6 +2147,422 @@ document.addEventListener('contextmenu', e => {
     showCtx(e.clientX, e.clientY, items);
   }
 });
+/* ================================================================
+   Block help — bilingual (fa/en) description + example for every
+   block. Shown via right-click > Help on a workspace block.
+   ================================================================ */
+const BLOCK_HELP = {
+  motion_movesteps: ['اسپرایت را در جهتِ فعلی‌اش به اندازهٔ تعداد مشخصی قدم جلو می‌برد. جهت پیش‌فرض ۹۰ درجه است، یعنی راست.',
+    '«حرکت ۱۰ قدم» را داخل «تکرار ۱۰» بگذارید تا اسپرایت قدم‌به‌قدم جلو برود؛ کنارش «اگر به لبه رسید، برگرد» را هم اضافه کنید تا از صحنه بیرون نرود.',
+    'Moves the sprite forward in its current direction by the given number of steps. The default direction is 90°, pointing right.',
+    'Put “move 10 steps” inside “repeat 10” to walk step by step, and add “if on edge, bounce” so the sprite stays on the stage.'],
+  motion_turnright: ['اسپرایت را به اندازهٔ عدد داده‌شده درجه، در جهت عقربه‌های ساعت می‌چرخاند.',
+    'برای رسم مربع: «تکرار ۴ بار [حرکت ۱۰۰ قدم، چرخش ساعتگرد ۹۰ درجه]».',
+    'Turns the sprite clockwise by the given number of degrees.',
+    'To draw a square: “repeat 4 [move 100 steps, turn right 90 degrees]”.'],
+  motion_turnleft: ['اسپرایت را به اندازهٔ عدد داده‌شده درجه، خلاف جهت عقربه‌های ساعت می‌چرخاند.',
+    'با «چرخش پادساعتگرد ۱۵ درجه» داخل یک تکرار، دایره‌های نرم رسم می‌شود.',
+    'Turns the sprite counter-clockwise by the given number of degrees.',
+    'With “turn left 15 degrees” inside a repeat, smooth circles are drawn.'],
+  motion_gotoxy: ['اسپرایت را یک‌جا به مختصات (x ,y) می‌برد. مرکز صحنه (۰،۰) است؛ x از ۲۴۰- تا ۲۴۰ و y از ۱۸۰- تا ۱۸۰.',
+    '«برو به x: 0 y: 0» اسپرایت را به وسط صحنه می‌آورد.',
+    'Instantly moves the sprite to coordinates (x, y). The stage center is (0,0); x runs −240…240 and y runs −180…180.',
+    '“go to x: 0 y: 0” brings the sprite back to the center of the stage.'],
+  motion_goto: ['اسپرایت را به یک مقصد می‌برد: «موقعیت تصادفی»، «نشانگر ماوس» یا هر اسپرایت دیگری.',
+    'در بازیِ گرفتن ستاره، هر بار که امتیاز گرفتید «برو به موقعیت تصادفی» را اجرا کنید تا ستاره جای تازه‌ای ظاهر شود.',
+    'Moves the sprite to a destination: a random position, the mouse pointer, or any other sprite.',
+    'In a catching game, run “go to random position” each time the star is caught so it jumps somewhere new.'],
+  motion_glidesecstoxy: ['اسپرایت را در مدت مشخص‌شده، نرم و یکنواخت به مختصات (x ,y) می‌برد.',
+    '«سر بخور ۱ ثانیه تا x: 100 y: 0» حرکتی روان به سمت راست می‌سازد.',
+    'Glides the sprite smoothly to (x, y) over the given number of seconds.',
+    '“glide 1 secs to x: 100 y: 0” makes a smooth move toward the right.'],
+  motion_glidesecsto: ['مانند «سر بخور تا x/y» است، اما مقصد می‌تواند موقعیت تصادفی، نشانگر ماوس یا اسپرایت دیگری باشد.',
+    'وقتی پیام «گرفت» دریافت شد: «سر بخور ۰٫۵ ثانیه تا موقعیت تصادفی» تا حس تعقیب بدهد.',
+    'Like gliding to x/y, but the destination can be a random position, the mouse, or another sprite.',
+    'When the “caught” message arrives: “glide 0.5 secs to random position” for a chase feel.'],
+  motion_pointindirection: ['جهت اسپرایت را دقیقاً روی عدد می‌گذارد: ۹۰=راست، ۰=بالا، ۱۸۰=پایین و ۹۰-=چپ.',
+    'در ابتدای بازی «در جهت ۹۰ قرار بگیر» بگذارید تا همه از یک حالت یکسان شروع کنند.',
+    'Points the sprite at an exact direction: 90 = right, 0 = up, 180 = down, −90 = left.',
+    'Put “point in direction 90” at the start so every game begins facing right.'],
+  motion_pointtowards: ['اسپرایت طوری می‌چرخاند که رو به نشانگر ماوس یا اسپرایت دیگری باشد.',
+    'برای شلیک به سمت ماوس: «رو به نشانگر ماوس» و بعد «حرکت ۱۰ قدم».',
+    'Turns the sprite so it faces the mouse pointer or another sprite.',
+    'To shoot toward the mouse: “point towards mouse-pointer”, then “move 10 steps”.'],
+  motion_changexby: ['مقدار x اسپرایت (چپ/راست) را به‌اندازهٔ عدد داده‌شده تغییر می‌دهد؛ عدد مثبت یعنی حرکت به راست.',
+    'حرکت با کلیدها: «اگر [کلید فلش راست فشرده شد؟] آنگاه تغییر x به مقدار ۱۰».',
+    'Changes the sprite’s x position (left/right) by the given amount; a positive number moves right.',
+    'Arrow-key movement: “if <key right arrow pressed?> then change x by 10”.'],
+  motion_setx: ['مقدار x اسپرایت را دقیقاً روی عدد داده‌شده قرار می‌دهد؛ y تغییری نمی‌کند.',
+    '«قرار دادن x در ۰» اسپرایت را روی خط عمودی وسط صحنه می‌آورد.',
+    'Sets the sprite’s x position to an exact value; y stays the same.',
+    '“set x to 0” puts the sprite on the vertical center line of the stage.'],
+  motion_changeyby: ['مقدار y اسپرایت (بالا/پایین) را به‌اندازهٔ عدد تغییر می‌دهد؛ عدد مثبت یعنی حرکت به بالا.',
+    'پرش: «تغییر y به مقدار ۳۰»، کمی صبر، و بعد «تغییر y به مقدار ۳۰-».',
+    'Changes the sprite’s y position (up/down) by the given amount; a positive number moves up.',
+    'A jump: “change y by 30”, wait a moment, then “change y by −30”.'],
+  motion_sety: ['مقدار y اسپرایت را دقیقاً روی عدد داده‌شده قرار می‌دهد؛ x تغییری نمی‌کند.',
+    '«قرار دادن y در ۰» اسپرایت را روی خط افقی وسط صحنه می‌آورد.',
+    'Sets the sprite’s y position to an exact value; x stays the same.',
+    '“set y to 0” puts the sprite on the horizontal center line of the stage.'],
+  motion_ifonedgebounce: ['اگر اسپرایت به لبهٔ صحنه رسیده باشد، جهتش را طوری برمی‌گرداند که داخل صحنه بماند.',
+    'داخل «برای همیشه» همراه «حرکت ۱۰ قدم» بگذارید تا اسپرایت مثل توپ در صحنه رفت‌وآمد کند.',
+    'If the sprite touches an edge of the stage, turns it around so it stays inside.',
+    'Inside “forever” together with “move 10 steps”, the sprite bounces around like a ball.'],
+  motion_xposition: ['موقعیت x فعلی اسپرایت را می‌دهد؛ عددی بین ۲۴۰- تا ۲۴۰.',
+    'آن را داخل «بگو» بریزید یا در متغیری ذخیره کنید تا با مرزهای صحنه مقایسه شود.',
+    'Reports the sprite’s current x position, a number between −240 and 240.',
+    'Drop it into “say”, or store it in a variable to compare with the stage edges.'],
+  motion_yposition: ['موقعیت y فعلی اسپرایت را می‌دهد؛ عددی بین ۱۸۰- تا ۱۸۰.',
+    'مثلاً «اگر [موقعیت y > ۱۵۰] آنگاه برو به x: 0 y: 0» برای چک‌کردن بالای صحنه.',
+    'Reports the sprite’s current y position, a number between −180 and 180.',
+    'For example “if <y position > 150> then go to x: 0 y: 0” to watch the top of the stage.'],
+  motion_direction: ['جهت فعلی اسپرایت را می‌دهد؛ عددی بین ۱۷۹- تا ۱۸۰.',
+    '«بگو جهت» نشان می‌دهد اسپرایت الان رو به کدام سمت است.',
+    'Reports the sprite’s current direction, a number from −179 to 180.',
+    '“say direction” tells you which way the sprite is facing right now.'],
+  looks_sayforsecs: ['حباب حرف بالای اسپرایت را به مدت چند ثانیه نشان می‌دهد و بعد پاک می‌شود.',
+    'شروع بازی: «بگو "سلام!" به مدت ۲ ثانیه».',
+    'Shows a speech bubble above the sprite for the given number of seconds, then removes it.',
+    'Game intro: “say Hello! for 2 seconds”.'],
+  looks_say: ['حباب حرف را نشان می‌دهد و تا جایگزین‌شدن متن جدید می‌ماند؛ متن خالی حباب را پاک می‌کند.',
+    'برای راهنمای همیشگی روی صحنه: «بگو "با کلیدهای جهت حرکت کن"».',
+    'Shows a speech bubble that stays until another say/think changes it; empty text clears the bubble.',
+    'A permanent hint: “say Move with the arrow keys”.'],
+  looks_thinkforsecs: ['حباب فکر (خط‌چین) بالای اسپرایت را به مدت چند ثانیه نشان می‌دهد.',
+    '«فکر کن "هوم..." به مدت ۱ ثانیه» حال‌وهضای فکرکردن می‌سازد.',
+    'Shows a thought bubble (dashed outline) above the sprite for the given seconds.',
+    '“think Hmm... for 1 seconds” creates a thinking moment.'],
+  looks_think: ['حباب فکر (خط‌چین) را نشان می‌دهد تا متن بعدی جایگزینش کند.',
+    'برای دیالوگ درونی کاراکتر: «فکر کن "بهتره برم خونه..."».',
+    'Shows a thought bubble that stays until another say/think changes it.',
+    'For a character’s inner voice: “think I should go home...”.'],
+  looks_switchcostume: ['شکل ظاهری اسپرایت را به لباس انتخاب‌شده عوض می‌کند.',
+    'دو لباس «قدم راست» و «قدم چپ» بسازید و با تعویض لباس بین آن‌ها، انیمیشن راه‌رفتن درست کنید.',
+    'Switches the sprite’s appearance to the chosen costume.',
+    'Make two costumes “right step” and “left step”, then switch between them to animate walking.'],
+  looks_nextcostume: ['لباس بعدی را می‌آورد؛ بعد از آخری، دوباره اولی نشان داده می‌شود.',
+    'داخل «برای همیشه» همراه «صبر کن ۰٫۱ ثانیه»، یک انیمیشن ساده می‌سازد.',
+    'Shows the next costume, wrapping around to the first one after the last.',
+    'Inside “forever” with “wait 0.1 seconds” it makes a simple flip-book animation.'],
+  looks_switchbackdropto: ['پس‌زمینهٔ صحنه را به مورد انتخاب‌شده عوض می‌کند.',
+    'برای تعویض صحنهٔ بازی: وقتی امتیاز به ۱۰ رسید «تعویض پس‌زمینه به Party».',
+    'Changes the stage backdrop to the selected one.',
+    'Change scenes: when the score reaches 10, “switch backdrop to Party”.'],
+  looks_nextbackdrop: ['پس‌زمینهٔ بعدی را می‌آورد؛ بعد از آخری، دوباره اولی.',
+    'داخل یک تکرار، اسلایدشوی پس‌زمینه‌ها می‌سازد.',
+    'Shows the next backdrop, wrapping around after the last one.',
+    'Inside a repeat, it slides through all backdrops like a slideshow.'],
+  looks_changesizeby: ['اندازهٔ اسپرایت را به درصد تغییر می‌دهد؛ مثبت بزرگ‌تر و منفی کوچک‌تر می‌کند.',
+    'برای ضربه‌خوردن دشمن: «تغییر اندازه به مقدار ۱۰-».',
+    'Grows or shrinks the sprite by the given percent; positive grows, negative shrinks.',
+    'When an enemy is hit: “change size by −10”.'],
+  looks_setsizeto: ['اندازهٔ اسپرایت را دقیقاً روی یک درصد قرار می‌دهد (۱۰۰٪ یعنی اندازهٔ اصلی).',
+    'در شروع بازی همه را با «قرار دادن اندازه در ۱۰۰٪» هم‌اندازهٔ اصلی کنید.',
+    'Sets the sprite’s size to an exact percent (100% is the original size).',
+    'Reset every sprite at game start with “set size to 100 %”.'],
+  looks_show: ['اسپرایت را روی صحنه نمایان می‌کند.',
+    'اگر قبلاً مخفی شده بود، با «نمایش بده» دوباره ظاهر می‌شود.',
+    'Makes the sprite visible on the stage.',
+    'If it was hidden, “show” brings it back on stage.'],
+  looks_hide: ['اسپرایت را از صحنه مخفی می‌کند (پنهان می‌شود ولی حذف نمی‌شود).',
+    'برای پایان بازی: «مخفی شو» تا اسپرایت محو شود.',
+    'Hides the sprite from the stage (invisible, but not deleted).',
+    'At game over: “hide” makes the sprite fade away.'],
+  looks_gotofrontback: ['اسپرایت را به جلوترین یا عقب‌ترین لایه می‌برد؛ وقتی چند اسپرایت روی هم‌اند به کار می‌آید.',
+    'برای اسپرایت پس‌زمینه‌ای: «برو به عقب، لایه».',
+    'Moves the sprite to the front or the back layer; useful when sprites overlap.',
+    'For a background sprite: “go to back layer”.'],
+  looks_size: ['اندازهٔ فعلی اسپرایت را به درصد می‌دهد.',
+    '«اگر [اندازه < ۵۰٪] آنگاه نمایش بده» — فقط وقتی کوچک است دیده شود.',
+    'Reports the sprite’s current size in percent.',
+    '“if <size < 50> then show” — only show it while it is small.'],
+  sound_play: ['صدای انتخابی را پخش می‌کند و بلافاصله ادامه می‌دهد (منتظر پایان صدا نمی‌ماند).',
+    'برای صدای پرش، همراه حرکت بالا: «شروع صدا pop».',
+    'Starts playing the selected sound and continues right away without waiting for it to end.',
+    'For a jump sound together with the move up: “start sound pop”.'],
+  sound_playuntildone: ['صدای انتخابی را تا پایان پخش می‌کند و بعد اسکریپت ادامه پیدا می‌کند.',
+    'برای دیالوگ صوتی: صدا را کامل پخش کنید و بعد متن را نشان دهید.',
+    'Plays the selected sound until it finishes, then continues the script.',
+    'For spoken dialogue: play the sound fully, then show the text bubble.'],
+  sound_stopall: ['همهٔ صداهای در حال پخش را قطع می‌کند.',
+    'برای پایان بازی: «توقف همهٔ صداها».',
+    'Stops all sounds that are currently playing.',
+    'At game over: “stop all sounds”.'],
+  sound_setvolumeto: ['بلندی صدای این اسپرایت را روی یک درصد قرار می‌دهد (۰ تا ۱۰۰).',
+    '«قرار دادن بلندی صدا در ۳۰٪» برای صداهای ملایم.',
+    'Sets this sprite’s loudness to an exact percent (0 to 100).',
+    '“set volume to 30%” for quiet background sounds.'],
+  sound_changevolumeby: ['بلندی صدا را به اندازهٔ عدد داده‌شده تغییر می‌دهد.',
+    '«تغییر بلندی صدا به مقدار ۱۰-» صدا را کم‌کم آروم‌تر می‌کند.',
+    'Changes the loudness by the given amount.',
+    '“change volume by −10” gradually softens the sound.'],
+  sound_volume: ['بلندی صدای فعلی اسپرایت را می‌دهد.',
+    '«اگر [بلندی صدا > ۸۰٪] آنگاه توقف همهٔ صداها».',
+    'Reports the sprite’s current loudness.',
+    '“if <volume > 80> then stop all sounds”.'],
+  event_whenflagclicked: ['با کلیک روی پرچم سبز این اسکریپت اجرا می‌شود؛ نقطهٔ شروع هر برنامه است.',
+    'معمولاً اول امتیازها را صفر می‌کنیم و بعد بازی شروع می‌شود.',
+    'When the green flag is clicked this script runs; the starting point of every program.',
+    'Usually you reset the score here first, then the game begins.'],
+  event_whenkeypressed: ['وقتی کلید انتخابی فشرده شود اجرا می‌شود؛ گزینهٔ «هر کلیدی» هم دارد.',
+    'برای حرکت با فلش‌ها، هر جهت را یک اسکریپت جدا بسازید.',
+    'Runs when the selected key is pressed; there is also an “any” option.',
+    'For arrow-key movement, make one script per direction key.'],
+  event_whenthisspriteclicked: ['وقتی روی همین اسپرایت کلیک شود اجرا می‌شود.',
+    'بازیِ هدف‌گیری: با کلیک روی اسپرایت امتیاز بگیرید.',
+    'Runs when this sprite is clicked.',
+    'A target game: click the sprite to earn points.'],
+  event_whenbroadcastreceived: ['وقتی پیامی هم‌نام با آن فرستاده شود، اجرا می‌شود.',
+    'با «پیام بفرست پایان» همهٔ پرسنل بازی جمع می‌شوند.',
+    'Runs when a message with the same name is broadcast.',
+    'Broadcast “game over” and have every sprite react in its own script.'],
+  event_broadcast: ['پیام را به همه می‌فرستد؛ هر اسکریپتی که گیرندهٔ همین پیام باشد هم‌زمان بیدار می‌شود.',
+    '«پیام بفرست شروع» چند اسپرایت را با هم شروع می‌کند.',
+    'Sends a message to everyone; every script receiving this message starts at the same time.',
+    '“broadcast start” wakes several sprites together.'],
+  event_broadcastandwait: ['مثل «پیام بفرست» است، اما تا پایان کار همهٔ گیرنده‌ها صبر می‌کند.',
+    'برای صحنه‌های مرحله‌ای: هر صحنه تمام شود، بعد صحنهٔ بعدی شروع شود.',
+    'Like “broadcast”, but waits until every receiver script has finished.',
+    'For level flow: let one scene finish completely before the next one starts.'],
+  control_wait: ['اسکریپت را به مدت چند ثانیه متوقف می‌کند.',
+    'بین دو انیمیشن، «صبر کن ۰٫۵ ثانیه» مکث ایجاد می‌کند.',
+    'Pauses the script for the given number of seconds.',
+    'Between two animation steps, “wait 0.5 seconds” adds a beat.'],
+  control_repeat: ['بلوک‌های داخلش را به تعداد مشخص‌شده تکرار می‌کند.',
+    'رسم مربع: «تکرار ۴ [حرکت ۱۰۰، چرخش ۹۰]».',
+    'Repeats the blocks inside it the given number of times.',
+    'Draw a square: “repeat 4 [move 100, turn 90]”.'],
+  control_forever: ['بلوک‌های داخلش را بی‌پایان تکرار می‌کند؛ معمولاً آخرین بلوک اسکریپت است و فقط با دکمهٔ توقف تمام می‌شود.',
+    'حلقهٔ اصلی بازی: «برای همیشه [اگر کلید فشرده شد؟ حرکت بده]».',
+    'Repeats the blocks inside forever; usually the last block of a script, stopped only by the stop button.',
+    'The main game loop: “forever [if key pressed? then move]”.'],
+  control_if: ['اگر شرط درست باشد، بلوک‌های داخلش یک بار اجرا می‌شوند؛ در غیر این صورت از آن رد می‌شود.',
+    '«اگر [در تماس با لبه؟] آنگاه برگرد».',
+    'If the condition is true, runs the blocks inside once; otherwise skips them.',
+    '“if <touching edge?> then bounce back”.'],
+  control_if_else: ['اگر شرط درست باشد بخش «آنگاه» و در غیر این صورت بخش «وگرنه» اجرا می‌شود.',
+    '«اگر [پاسخ = "بله"] آنگاه امتیاز بده وگرنه امتیاز بگیر».',
+    'If the condition is true runs the first branch, otherwise the second one.',
+    '“if <answer = yes> then add a point, else lose a point”.'],
+  control_waituntil: ['تا وقتی شرط درست شود، اجرای اسکریپت نگه داشته می‌شود.',
+    '«صبر کن تا [تایمر > ۳]» شمارش معکوس می‌سازد.',
+    'Keeps the script waiting until the condition becomes true.',
+    '“wait until <timer > 3>” builds a countdown.'],
+  control_repeatuntil: ['تا زمانی که شرط درست شود، بلوک‌های داخلش را تکرار می‌کند؛ مثل «برای همیشه» اما با توقف.',
+    'حلقهٔ تایمر: «تکرار تا وقتی [تایمر > ۱۰]» و بعد پایان بازی.',
+    'Repeats the blocks inside until the condition becomes true; like “forever” with a stop.',
+    'A timer loop: “repeat until <timer > 10>”, then game over.'],
+  control_stop: ['اجرای «همهٔ» اسکریپت‌ها یا «این اسکریپت» یا «سایر اسکریپت‌های همین اسپرایت» را متوقف می‌کند.',
+    'در پایان بازی: «توقف همه».',
+    'Stops “all” scripts, “this script”, or “other scripts in sprite”.',
+    'At game over: “stop all”.'],
+  control_whenstartasclone: ['هر بار نسخهٔ همسانِ تازه‌ای از اسپرایت ساخته شود، همین اسکریپت برایش اجرا می‌شود.',
+    'به نسخه‌های همسان جهت و سرعت اولیه بدهید.',
+    'Runs every time a fresh clone of the sprite is created.',
+    'Give each new clone its own starting direction and speed.'],
+  control_createcloneof: ['یک کپی همسان از خودِ اسپرایت یا اسپرایت دیگری می‌سازد (تا ۳۰۰ نسخه).',
+    'باران: داخل «تکرار» مدام از قطره نسخه بسازید.',
+    'Creates an identical copy of this sprite or another sprite (up to 300 clones).',
+    'Rain: inside a “repeat”, keep cloning the drop sprite.'],
+  control_deletethisclone: ['فقط در نسخه‌های همسان کار می‌کند و همان نسخه را حذف می‌کند.',
+    'وقتی نسخه به زمین رسید: «حذف این نسخهٔ همسان».',
+    'Works only inside clones; deletes that clone.',
+    'When a clone hits the ground: “delete this clone”.'],
+  sensing_touchingobject: ['درست/غلط برمی‌گرداند: آیا اسپرایت با نشانگر ماوس، لبهٔ صحنه یا اسپرایت دیگری برخورد کرده است؟ برخورد پیکسل‌به‌پیکسل بررسی می‌شود.',
+    '«اگر [در تماس با Star؟] آنگاه امتیاز ۱+».',
+    'Returns true/false: is the sprite touching the mouse pointer, the edge, or another sprite? Collisions are pixel-accurate.',
+    '“if <touching Star?> then change score by 1”.'],
+  sensing_keypressed: ['می‌پرسد آیا کلید انتخابی همین حالا فشرده است یا نه.',
+    '«اگر [کلید space فشرده شد؟] آنگاه شلیک کن».',
+    'Checks whether the selected key is pressed right now.',
+    '“if <key space pressed?> then shoot”.'],
+  sensing_mousedown: ['می‌پرسد آیا دکمهٔ ماوس پایین است.',
+    '«اگر [ماوس فشرده است؟] آنگاه قلم‌مو را حرکت بده».',
+    'Checks whether the mouse button is down.',
+    '“if <mouse down?> then keep drawing”.'],
+  sensing_mousex: ['موقعیت افقی (x) ماوس روی صحنه را می‌دهد.',
+    '«قرار دادن x در [ماوس x]» تا اسپرایت با ماوس حرکت کند.',
+    'Reports the mouse’s x position on the stage.',
+    '“set x to <mouse x>” lets the sprite follow the mouse horizontally.'],
+  sensing_mousey: ['موقعیت عمودی (y) ماوس روی صحنه را می‌دهد.',
+    '«قرار دادن y در [ماوس y]» برای دنبال‌کردن ماوس.',
+    'Reports the mouse’s y position on the stage.',
+    '“set y to <mouse y>” to follow the mouse vertically.'],
+  sensing_distanceto: ['فاصلهٔ اسپرایت تا نشانگر ماوس یا اسپرایت دیگری را می‌دهد.',
+    '«اگر [فاصله تا Player < ۵۰] آنگاه گربه میو کند».',
+    'Reports the distance from the sprite to the mouse pointer or another sprite.',
+    '“if <distance to Player < 50> then meow”.'],
+  sensing_askandwait: ['سؤال را پایین صحنه نشان می‌دهد و منتظر نوشته‌شدن پاسخ می‌ماند.',
+    '«بپرس "اسمت چیه؟" و منتظر بمان» و بعد با «بگو [پاسخ]» خوش‌آمد بگویید.',
+    'Shows the question at the bottom of the stage and waits for the typed answer.',
+    '“ask What is your name? and wait”, then greet with “say <answer>”.'],
+  sensing_answer: ['آخرین پاسخی که کاربر به بلوک «بپرس» داده است را می‌دهد.',
+    '«اگر [پاسخ = "شروین"] آنگاه …».',
+    'Reports the most recent answer the user gave to an “ask” block.',
+    '“if <answer = Shervin> then …”.'],
+  sensing_timer: ['ثانیه‌های سپری‌شده از آخرین «صفر کردن زمان‌سنج» (یا شروع برنامه) را می‌دهد.',
+    'شمارش معکوس: «اگر [زمان‌سنج > ۱۰] آنگاه پایان بازی».',
+    'Reports seconds since the timer was last reset (or the program started).',
+    'Countdown: “if <timer > 10> then game over”.'],
+  sensing_resettimer: ['زمان‌سنج را صفر می‌کند.',
+    'در شروع بازی همیشه «صفر کردن زمان‌سنج» را بزنید.',
+    'Resets the timer to zero.',
+    'Always call “reset timer” at the start of a game.'],
+  operator_add: ['دو عدد را با هم جمع می‌کند و نتیجه را می‌دهد.',
+    'امتیاز + جایزه: «قرار دادن امتیاز در [امتیاز + ۵]».',
+    'Adds two numbers and reports the result.',
+    'Score plus bonus: “set score to <score + 5>”.'],
+  operator_subtract: ['عدد اول را از عدد دوم کم می‌کند.',
+    '«تغییر امتیاز به مقدار [امتیاز − ۱]».',
+    'Subtracts the second number from the first.',
+    '“change score by <score − 1>”.'],
+  operator_multiply: ['دو عدد را در هم ضرب می‌کند.',
+    '«قرار دادن امتیاز در [امتیاز × ۲]» — دو برابر شدن امتیاز.',
+    'Multiplies two numbers.',
+    '“set score to <score * 2>” — double the points.'],
+  operator_divide: ['عدد اول را بر عدد دوم تقسیم می‌کند.',
+    'میانگین: «[مجموع ÷ تعداد]». تقسیم بر صفر، بی‌نهایت می‌دهد.',
+    'Divides the first number by the second.',
+    'An average: “<sum / count>”. Dividing by zero gives infinity.'],
+  operator_random: ['عدد تصادفی بین دو عدد می‌دهد؛ اگر هر دو عدد صحیح باشند، نتیجه هم صحیح است.',
+    'با «تغییر امتیاز به مقدار [عدد تصادفی ۱ تا ۳]» امتیازهای متنوع بدهید.',
+    'Picks a random number between the two values; if both are whole numbers the result is whole too.',
+    'Random rewards: “change score by <pick random 1 to 3>”.'],
+  operator_gt: ['درست/غلط: آیا مقدار اول از دوم بزرگ‌تر است؟',
+    '«اگر [امتیاز > ۹] آنگاه ببرنده».',
+    'True/false: is the first value greater than the second?',
+    '“if <score > 9> then you win”.'],
+  operator_lt: ['درست/غلط: آیا مقدار اول از دوم کوچک‌تر است؟',
+    '«اگر [جان‌ها < ۱] آنگاه پایان بازی».',
+    'True/false: is the first value less than the second?',
+    '“if <lives < 1> then game over”.'],
+  operator_equals: ['درست/غلط: آیا دو مقدار با هم برابرند؟ (متن‌ها را هم مقایسه می‌کند)',
+    '«اگر [پاسخ = "بله"] آنگاه شروع کن».',
+    'True/false: are the two values equal? Works for text too.',
+    '“if <answer = yes> then start”.'],
+  operator_and: ['درست/غلط: هر دو شرط باید درست باشند.',
+    '«اگر [کلید راست فشرده شد؟ و کلید بالا فشرده شد؟] آنگاه حرکت موربی».',
+    'True/false: both conditions must be true.',
+    '“if <key right pressed? and key up pressed?> then move diagonally”.'],
+  operator_or: ['درست/غلط: کافی است یکی از دو شرط درست باشد.',
+    '«اگر [امتیاز > ۵ یا جان‌ها > ۳] آنگاه مرحلهٔ بعد».',
+    'True/false: at least one of the two conditions must be true.',
+    '“if <score > 5 or lives > 3> then next level”.'],
+  operator_not: ['درست/غلط: نقیضِ شرط را می‌دهد.',
+    '«اگر نه [در تماس با لبه؟] آنگاه ادامه بده».',
+    'True/false: the opposite of the condition.',
+    '“if not <touching edge?> then keep going”.'],
+  operator_join: ['دو متن را به هم می‌چسباند و یک متن می‌سازد.',
+    '«الحاق "امتیاز: " [امتیاز]» ← «امتیاز: ۱۲».',
+    'Glues two pieces of text into one.',
+    '“join Score: <score>” gives “Score: 12”.'],
+  operator_letterof: ['حرف nام یک متن را می‌دهد؛ شمارش از ۱ شروع می‌شود.',
+    'حرف اول اسم: «حرف ۱ از [پاسخ]».',
+    'Reports the n-th letter of a text, counting from 1.',
+    'First letter of a name: “letter 1 of <answer>”.'],
+  operator_lengthof: ['تعداد حروف یک متن را می‌دهد.',
+    '«اگر [طول [پاسخ] > ۰] آنگاه …».',
+    'Reports how many letters a text has.',
+    '“if <length of <answer> > 0> then …”.'],
+  operator_contains: ['درست/غلط: آیا متن اول شامل متن دوم است؟ (بزرگی و کوچکی حروف مهم نیست)',
+    '«اگر [پاسخ شامل "بله"] آنگاه شروع کن».',
+    'True/false: does the first text contain the second? Case does not matter.',
+    '“if <answer contains yes> then start”.'],
+  operator_mod: ['باقیماندهٔ تقسیم را می‌دهد؛ برای شمارش‌های چرخه‌ای (۰، ۱، ۲، ۰، ۱، ۲، …) عالی است.',
+    'با «باقیماندهٔ [شمارنده ÷ ۴]» چهار رنگ را پشت‌سرهم بچرخانید.',
+    'Reports the remainder of a division; perfect for cyclic counting (0,1,2,0,1,2,…).',
+    'Cycle through four colors with “<counter mod 4>”.'],
+  operator_round: ['عدد را به نزدیک‌ترین عدد صحیح گرد می‌کند.',
+    '«گرد کردن [زمان‌سنج]» تا ثانیهٔ صحیح نمایش داده شود.',
+    'Rounds a number to the nearest whole number.',
+    '“round <timer>” shows whole seconds.'],
+  operator_mathop: ['عملیات ریاضی روی یک عدد: قدر مطلق، کف، سقف، جذر، سینوس، کسینوس و تانژانت.',
+    'فاصلهٔ بدون علامت: «قدر مطلق از [x − ۱۰۰]».',
+    'A math operation on one number: abs, floor, ceiling, sqrt, sin, cos, tan.',
+    'Unsigned distance: “abs of <x − 100>”.'],
+  data_variable: ['مقدار فعلی متغیر را می‌دهد و در جای عدد یا متن قرار می‌گیرد.',
+    '«تغییر امتیاز به مقدار ۱» مقدار متغیر «امتیاز» را زیاد می‌کند.',
+    'Reports the current value of a variable; fits into any number or text slot.',
+    '“change score by 1” uses the score variable’s value.'],
+  data_setvariableto: ['متغیر را دقیقاً روی مقدار داده‌شده قرار می‌دهد.',
+    'در شروع بازی: «قرار بده امتیاز در ۰».',
+    'Sets the variable to an exact value.',
+    'At game start: “set score to 0”.'],
+  data_changevariableby: ['متغیر را به اندازهٔ مقدار داده‌شده تغییر می‌دهد؛ برای شمارنده‌ها.',
+    'هر بار ستاره گرفته شد: «تغییر امتیاز به مقدار ۱+».',
+    'Changes the variable by the given amount; great for counters.',
+    'Each time the star is caught: “change score by 1”.'],
+  data_showvariable: ['نمایشگر متغیر را روی صحنه روشن می‌کند.',
+    'برای نمایش امتیاز به بازیکن، آن را visible کنید.',
+    'Turns the variable readout on, on the stage.',
+    'Show the score to the player on the stage.'],
+  data_hidevariable: ['نمایشگر متغیر را از صحنه پنهان می‌کند (مقدار پاک نمی‌شود).',
+    'در پایان بازی، نمایشگرها را تمیز کنید.',
+    'Hides the variable readout from the stage (the value is kept).',
+    'Clean up the stage at game over.'],
+  pen_eraseall: ['همهٔ خط‌ها و مُهرهای قلم را از صحنه پاک می‌کند.',
+    'در شروع نقاشی تازه، اول همه را پاک کنید.',
+    'Erases all pen lines and stamps from the stage.',
+    'Start a fresh drawing by erasing everything first.'],
+  pen_pendown: ['نوک قلم را روی صحنه می‌گذارد؛ از این به بعد هر حرکتی خط می‌کشد.',
+    '«قلم پایین» و بعد «حرکت ۵۰ قدم» خطی می‌کشد.',
+    'Puts the pen down; from now on every move draws a line.',
+    '“pen down” then “move 50 steps” draws a line.'],
+  pen_penup: ['قلم را از صحنه برمی‌دارد تا دیگر خطی کشیده نشود.',
+    'برای پرش به نقطهٔ بعدی بدون اتصال دو خط.',
+    'Lifts the pen so moves no longer draw.',
+    'Jump to the next point without connecting the lines.'],
+  pen_setcolor: ['رنگ قلم را با انتخابگر رنگ مشخص می‌کند.',
+    'با رنگ‌های متفاوت، بخش‌های مختلف نقاشی را تفکیک کنید.',
+    'Sets the pen color with the color picker.',
+    'Draw different parts of the picture in different colors.'],
+  pen_changecolorby: ['رنگ قلم را در چرخ رنگ به اندازهٔ عدد داده‌شده جابه‌جا می‌کند.',
+    'داخل تکرار، رنگین‌کمان‌های نرم رسم می‌کند.',
+    'Shifts the pen color around the color wheel.',
+    'Inside a repeat it draws smooth rainbows.'],
+  pen_setcolortonum: ['رنگ قلم را با عدد ۰ تا ۱۰۰ انتخاب می‌کند؛ ۰ قرمز، حدود ۳۳ سبز و حدود ۶۶ آبی.',
+    'با «قرار دادن رنگ قلم در [عدد تصادفی ۰ تا ۱۰۰]» رنگ تصادفی بسازید.',
+    'Sets the pen color by number 0–100; 0 is red, about 33 green, about 66 blue.',
+    'Random color: “set pen color to <pick random 0 to 100>”.'],
+  pen_setpensizeto: ['ضخامت خط قلم را روی عدد مشخصی قرار می‌دهد.',
+    'با ضخامت ۱۰ خط‌های پهن‌تر رسم کنید.',
+    'Sets the pen thickness to an exact value.',
+    'Draw thick lines with size 10.'],
+  pen_changesizeby: ['ضخامت قلم را به اندازهٔ عدد تغییر می‌دهد.',
+    'کم‌کم ضخیم‌تر: «تغییر ضخامت قلم به مقدار ۱» داخل تکرار.',
+    'Changes the pen thickness by the given amount.',
+    'Gradually thicker: “change pen size by 1” inside a repeat.'],
+  pen_stamp: ['از شکل فعلی اسپرایت یک مُهر روی صحنه چاپ می‌کند که سر جایش می‌ماند.',
+    'با «مُهر» و حرکت بعدی، ردپای اسپرایت روی زمین بگذارید.',
+    'Stamps a copy of the sprite’s current look onto the stage permanently.',
+    'Stamp, then move away — the footprint stays on the ground.']
+};
+function showBlockHelp(op) {
+  const def = DEFS[op]; if (!def) return;
+  const h = BLOCK_HELP[op] || [];
+  const L = (LANG === 'fa') ? 0 : 2;          /* desc index; example = L+1 */
+  const desc = h[L] || '', ex = h[L + 1] || '';
+  const shapesFa = {
+    hat: 'بلوک کلاه — شروعگر اسکریپت', row: 'بلوک دستوری — در زنجیرهٔ کد',
+    c: 'بلوک C — داخلش بلوک می‌گیرد', c2: 'بلوک C دو شاخه — اگر/وگرنه',
+    rep: 'بلوک گزارشگر — جای عدد یا متن', bool: 'بلوک شرطی — جای درست/غلط'
+  };
+  const shapesEn = {
+    hat: 'Hat block — starts a script', row: 'Stack block — snaps into a chain',
+    c: 'C block — wraps other blocks', c2: 'Two-branch C block — if/else',
+    rep: 'Reporter — returns a value', bool: 'Boolean — true / false'
+  };
+  const shapeName = (LANG === 'fa' ? shapesFa : shapesEn)[def.shape] || def.shape;
+  openModal(`<h3>${t('c_help')}</h3>
+    <div class="help-block-wrap"><div class="stack" id="help-stack"></div></div>
+    <div class="help-meta"><span class="help-chip" style="background:${CAT_COLORS[def.cat]}">${escapeHtml(catLabel({ id: def.cat, label: def.cat }))}</span><span class="help-cat">${escapeHtml(shapeName)}</span></div>
+    <div class="help-sec">${t('h_desc')}</div>
+    <div class="help-desc">${escapeHtml(desc)}</div>
+    <div class="help-sec">${t('h_ex')}</div>
+    <div class="help-ex">${escapeHtml(ex)}</div>`);
+  $('#help-stack').appendChild(renderInst(defaultInst(op)));
+}
+
 function dupFrom(inst) {
   const loc = findArray(inst); if (!loc) return;
   const chain = loc.arr.slice(loc.idx);
@@ -2465,7 +2990,7 @@ function buildCategories() {
    ================================================================ */
 const STOP = Symbol('stop');
 const rt = {
-  gen: 0, threads: [], keys: new Set(), turbo: false,
+  gen: 0, threads: [], keys: new Set(), turbo: false, paused: false, stepOnce: false,
   mouse: { x: 0, y: 0, down: false },
   timerStart: performance.now(), answer: ''
 };
@@ -2510,14 +3035,17 @@ function costumeMask(cos) {
   } catch (e) { cos.mask = null; }
   return cos.mask;
 }
+/* costume rotation center helpers (defaults to middle) */
+const cosCx = c => (c && c.cx != null) ? c.cx : c.w / 2;
+const cosCy = c => (c && c.cy != null) ? c.cy : c.h / 2;
 function stateAABB(st) {
   const sp = st.sprite;
   const cos = sp.costumes[st.costume] || sp.costumes[0];
   const m = costumeMask(cos);
   const k = st.size / 100;
   if (!m) { const r = stateRadius(st); return { x0: st.x - r, x1: st.x + r, y0: st.y - r, y1: st.y + r }; }
-  const uc = (m.bx0 + m.bx1 + 1) / 2 - cos.w / 2;
-  const vc = (m.by0 + m.by1 + 1) / 2 - cos.h / 2;
+  const uc = (m.bx0 + m.bx1 + 1) / 2 - cosCx(cos);
+  const vc = (m.by0 + m.by1 + 1) / 2 - cosCy(cos);
   const th = (st.dir - 90) * RAD, c = Math.cos(th), s = Math.sin(th);
   const rx = k * (uc * c - vc * s), ry = -k * (uc * s + vc * c);
   const hw = (m.bx1 - m.bx0 + 1) / 2 * k, hh = (m.by1 - m.by0 + 1) / 2 * k;
@@ -2534,7 +3062,7 @@ function pointOpaque(st, px, py) {
   if (k <= 0) return false;
   const A = dx / k, B = -dy / k;
   const u2 = A * c + B * s, v2 = -A * s + B * c;
-  const x = Math.floor(u2 + cos.w / 2), y = Math.floor(v2 + cos.h / 2);
+  const x = Math.floor(u2 + cosCx(cos)), y = Math.floor(v2 + cosCy(cos));
   if (x < 0 || y < 0 || x >= m.w || y >= m.h) return false;
   return !!m.alpha[y * m.w + x];
 }
@@ -2556,14 +3084,14 @@ function touchingStates(A, B) {
   for (let vy = mA.by0; vy <= mA.by1; vy += step) {
     for (let ux = mA.bx0; ux <= mA.bx1; ux += step) {
       if (!mA.alpha[vy * mA.w + ux]) continue;
-      const u2 = (ux + 0.5) - cosA.w / 2, v2 = (vy + 0.5) - cosA.h / 2;
+      const u2 = (ux + 0.5) - cosCx(cosA), v2 = (vy + 0.5) - cosCy(cosA);
       const px = A.x + kA * (u2 * c - v2 * s);
       const py = A.y - kA * (u2 * s + v2 * c);
       const dx = px - B.x, dy = py - B.y;
       if (kB <= 0) continue;
       const Ad = dx / kB, Bd = -dy / kB;
       const bu = Ad * cB + Bd * sB, bv = -Ad * sB + Bd * cB;
-      const x = Math.floor(bu + cosB.w / 2), y = Math.floor(bv + cosB.h / 2);
+      const x = Math.floor(bu + cosCx(cosB)), y = Math.floor(bv + cosCy(cosB));
       if (x >= 0 && y >= 0 && x < mB.w && y < mB.h && mB.alpha[y * mB.w + x]) return true;
     }
   }
@@ -2572,21 +3100,44 @@ function touchingStates(A, B) {
 
 /* ---------- interpreter core ---------- */
 function stopped(th) { return th.gen !== rt.gen || th.dead; }
+/* debugger gate: every stack block waits here while execution is paused;
+   "step" releases exactly one waiting block */
+async function dbgGate(th) {
+  while (rt.paused && !stopped(th)) {
+    if (rt.stepOnce) { rt.stepOnce = false; return; }
+    await sleep(20);
+  }
+  if (stopped(th)) throw STOP;
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let _fc = 0;
 const frame = () => (rt.turbo && (++_fc % 40)) ? Promise.resolve() : new Promise(r => requestAnimationFrame(() => r()));
 async function waitSecs(sec, th) {
-  const end = performance.now() + Math.max(0, num(sec)) * 1000;
-  while (performance.now() < end) { if (stopped(th)) throw STOP; await sleep(25); }
+  let remain = Math.max(0, num(sec)) * 1000;
+  let last = performance.now();
+  while (remain > 0) {
+    if (stopped(th)) throw STOP;
+    if (rt.paused && rt.stepOnce) { rt.stepOnce = false; remain = 0; break; }  /* step: finish this block */
+    await sleep(25);
+    const now = performance.now();
+    if (!rt.paused) remain -= (now - last);
+    last = now;
+  }
 }
 async function glideTo(th, secs, tx, ty) {
   const s = th.state;
   const x0 = s.x, y0 = s.y;
-  const dur = Math.max(0, num(secs)) * 1000, t0 = performance.now();
+  let done = 0;
+  const dur = Math.max(0, num(secs)) * 1000;
+  let last = performance.now();
   for (;;) {
-    const k = dur === 0 ? 1 : clamp((performance.now() - t0) / dur, 0, 1);
-    moveStateTo(s, x0 + (tx - x0) * k, y0 + (ty - y0) * k);
     if (stopped(th)) throw STOP;
+    if (rt.paused && rt.stepOnce) { rt.stepOnce = false; moveStateTo(s, x0 + (tx - x0), y0 + (ty - y0)); break; }  /* step: finish the glide */
+    const now = performance.now();
+    if (!rt.paused) { done += now - last; }
+    last = now;
+    const k = dur === 0 ? 1 : clamp(done / dur, 0, 1);
+    moveStateTo(s, x0 + (tx - x0) * k, y0 + (ty - y0) * k);
     if (k >= 1) break;
     await sleep(25);
   }
@@ -2608,6 +3159,7 @@ async function evalBlock(inst, th) {
 }
 async function runBlock(inst, th) {
   const def = DEFS[inst.op];
+  await dbgGate(th);
   if (inst.el) inst.el.classList.add('running');
   try { await def.run(await readArgs(inst, th), th, inst); }
   finally { if (inst.el) inst.el.classList.remove('running'); }
@@ -2648,7 +3200,7 @@ function startFlag() {
     }
   }
 }
-function stopAllThreads() { rt.gen++; }
+function stopAllThreads() { rt.gen++; if (rt.paused) setPaused(false); }
 function triggerKey(k) {
   for (const tgt of allTargets()) {
     for (const sc of tgt.scripts) {
@@ -2752,7 +3304,7 @@ function penStamp(st) {
   pctx.translate(240 + st.x, 180 - st.y);
   pctx.rotate((st.dir - 90) * RAD);
   const k = st.size / 100;
-  pctx.drawImage(cos.img, -cos.w * k / 2, -cos.h * k / 2, cos.w * k, cos.h * k);
+  pctx.drawImage(cos.img, -cosCx(cos) * k, -cosCy(cos) * k, cos.w * k, cos.h * k);
   pctx.restore();
 }
 /* every position change of a sprite goes through here: draws the pen trail */
@@ -2783,7 +3335,7 @@ function drawState(ctx, st) {
   ctx.translate(240 + st.x, 180 - st.y);
   ctx.rotate((st.dir - 90) * RAD);
   const k = st.size / 100;
-  ctx.drawImage(cos.img, -cos.w * k / 2, -cos.h * k / 2, cos.w * k, cos.h * k);
+  ctx.drawImage(cos.img, -cosCx(cos) * k, -cosCy(cos) * k, cos.w * k, cos.h * k);
   ctx.restore();
 }
 const monEls = {};
@@ -2939,6 +3491,25 @@ $('#btn-flag').innerHTML = ICONS.flag;
 $('#btn-stop').innerHTML = ICONS.stop;
 $('#btn-flag').addEventListener('click', startFlag);
 $('#btn-stop').addEventListener('click', stopAllThreads);
+/* ---------- debugger: pause / resume + step buttons ---------- */
+function setPaused(on) {
+  rt.paused = on;
+  if (!on) rt.stepOnce = false;
+  const pb = $('#btn-pause');
+  if (pb) {
+    pb.innerHTML = on ? ICONS.resume : ICONS.pause;
+    pb.title = t(on ? 'dbg_resume' : 'dbg_pause');
+    pb.classList.toggle('on', on);
+  }
+  const sb = $('#btn-step');
+  if (sb) sb.classList.toggle('dim', !on);
+  const bd = $('#paused-badge');
+  if (bd) bd.classList.toggle('hidden', !on);
+}
+$('#btn-pause').innerHTML = ICONS.pause;
+$('#btn-step').innerHTML = ICONS.step;
+$('#btn-pause').addEventListener('click', () => setPaused(!rt.paused));
+$('#btn-step').addEventListener('click', () => { if (rt.paused) rt.stepOnce = true; });
 /* ================================================================
    App: project model, save/load, sprite library, sample project,
    initialization.
@@ -3019,7 +3590,11 @@ function loadSpriteFromData(d) {
   if (d.name && !project.sprites.some(o => o !== sp && o.name === d.name)) sp.name = d.name;
   else sp.name = uniqueName(d.name || sp.name);
   if (d.costumes) {
-    sp.costumes = d.costumes.map(c => mkCostumeFromURL(c.name, c.url, c.w || 480, c.h || 360));
+    sp.costumes = d.costumes.map(c => {
+      const cos = mkCostumeFromURL(c.name, c.url, c.w || 480, c.h || 360);
+      if (c.cx != null) { cos.cx = c.cx; cos.cy = c.cy; }
+      return cos;
+    });
     sp.custom = true;
   }
   if (d.sounds) {
@@ -3035,7 +3610,7 @@ function duplicateSprite(sp) {
   const nsp = {
     id: uid(), name: uniqueName(sp.name), template: sp.template, custom: !!sp.custom,
     costumes: sp.custom
-      ? sp.costumes.map(c => ({ name: c.name, url: c.url, svg: c.svg, img: c.img, w: c.w, h: c.h, mask: null }))
+      ? sp.costumes.map(c => ({ name: c.name, url: c.url, svg: c.svg, img: c.img, w: c.w, h: c.h, cx: c.cx, cy: c.cy, mask: null }))
       : sp.costumes,
     sounds: sp.sounds.map(s => ({ name: s.name, url: s.url })),
     scripts: sp.scripts.map(sc => deserScript(serScript(sc))),
@@ -3059,7 +3634,7 @@ function exportSprite(sp) {
     comments: (sp.comments || []).map(serComment)
   };
   if (sp.custom) {
-    data.costumes = sp.costumes.map(c => ({ name: c.name, url: c.url, w: c.w, h: c.h }));
+    data.costumes = sp.costumes.map(c => ({ name: c.name, url: c.url, w: c.w, h: c.h, cx: cosCx(c), cy: cosCy(c) }));
     data.sounds = sp.sounds.map(s => ({ name: s.name, url: s.url }));
   } else {
     data.sounds = sp.sounds.map(s => ({ name: s.name }));
@@ -3109,7 +3684,7 @@ function serializeProject() {
         comments: (sp.comments || []).map(serComment)
       };
       if (sp.custom) {
-        o.costumes = sp.costumes.map(c => ({ name: c.name, url: c.url, w: c.w, h: c.h }));
+        o.costumes = sp.costumes.map(c => ({ name: c.name, url: c.url, w: c.w, h: c.h, cx: cosCx(c), cy: cosCy(c) }));
         o.sounds = sp.sounds.map(s => ({ name: s.name, url: s.url }));
       }
       return o;
@@ -3158,6 +3733,52 @@ function saveToFile() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
+/* ---------- standalone HTML player export ----------
+   Serializes the whole app (current DOM, minus transient state) into one
+   self-contained .html file. A small injected script sets window.__PLAYER__
+   with the project JSON; on load the app notices it, hides the editor chrome
+   (body.player) and runs the project in player-only mode — same engine,
+   same blocks, zero server needed. */
+function buildPlayerHTML() {
+  const clone = document.documentElement.cloneNode(true);
+  /* strip transient / session DOM so the player starts from a clean state */
+  ['#cattabs', '#palette-inner', '#file-menu', '#edit-menu', '#tb-icons', '#monitors',
+   '#bubble-layer', '#sprite-list', '#bp-list', '#drag-layer', '#ctxmenu', '#modal-card']
+    .forEach(s => { const el = clone.querySelector(s); if (el) el.innerHTML = ''; });
+  const wsC = clone.querySelector('#workspace');
+  if (wsC) {
+    wsC.querySelectorAll('.script,.comment,#marquee').forEach(n => n.remove());
+    wsC.style.zoom = '';
+    wsC.classList.remove('hidden');
+  }
+  ['#file-menu', '#edit-menu', '#modal-root', '#turbo-badge', '#paused-badge'].forEach(s => {
+    const el = clone.querySelector(s); if (el) el.classList.add('hidden');
+  });
+  ['#stage-panel', '#sprite-panel', '#left'].forEach(s => {
+    const el = clone.querySelector(s); if (el) el.classList.remove('collapsed');
+  });
+  const ask = clone.querySelector('#ask-box'); if (ask) ask.style.display = 'none';
+  const right = clone.querySelector('#right'); if (right) right.classList.remove('smallstage');
+  const bpEl = clone.querySelector('#backpack'); if (bpEl) bpEl.classList.add('hidden-bp');
+  const ttl = clone.querySelector('title'); if (ttl) ttl.textContent = project.name || 'Scratch';
+  /* embed the project as JSON before the main script */
+  clone.querySelectorAll('script[data-player]').forEach(n => n.remove());
+  const mainScript = clone.querySelector('script:not([data-player])');
+  const flag = document.createElement('script');
+  flag.setAttribute('data-player', '1');
+  flag.textContent = 'window.__PLAYER__=' +
+    JSON.stringify(serializeProject()).replace(/<\//g, '<\\/') + ';';
+  if (mainScript && mainScript.parentNode) mainScript.parentNode.insertBefore(flag, mainScript);
+  return '<!DOCTYPE html>\n' + clone.outerHTML;
+}
+function exportPlayerHTML() {
+  const blob = new Blob([buildPlayerHTML()], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (project.name || 'scratch-project').replace(/[^\w\u0600-\u06FF-]+/g, '-') + '.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
 $('#file-input').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
@@ -3182,6 +3803,7 @@ function buildFileMenu() {
       }) },
     { label: t('m_save'), fn: saveToFile },
     { label: t('m_load'), fn: () => $('#file-input').click() },
+    { label: t('m_expthtml'), fn: exportPlayerHTML },
     { label: t('m_ex1'), fn: () => loadProject(SAMPLE_PROJECT()) },
     { label: t('m_ex2'), fn: () => loadProject(HOUSE_PROJECT()) }
   ];
@@ -3489,8 +4111,10 @@ function autosaveNow() {
     }
   }
 }
-setInterval(autosaveNow, 4000);
-window.addEventListener('beforeunload', autosaveNow);
+if (!window.__PLAYER__) {
+  setInterval(autosaveNow, 4000);
+  window.addEventListener('beforeunload', autosaveNow);
+}
 
 /* ---------- workspace zoom ---------- */
 let wsZoom = 1;
@@ -3700,6 +4324,7 @@ $('#bp-clear').addEventListener('click', () => { bp = []; bpPersist(); renderBac
 
 /* ---------- paint editor ---------- */
 function openPaintEditor(opts) {
+  const isCost = !!opts.isCostume;
   const card = openModal(`<h3>${escapeHtml(opts.title)}</h3>
     <div class="paint-bar">
       <button class="ptool on" data-tool="brush" type="button">${t('pt_brush')}</button>
@@ -3708,30 +4333,134 @@ function openPaintEditor(opts) {
       <button class="ptool" data-tool="rect" type="button">${t('pt_rect')}</button>
       <button class="ptool" data-tool="ellipse" type="button">${t('pt_oval')}</button>
       <button class="ptool" data-tool="fill" type="button">${t('pt_fill')}</button>
+      <button class="ptool" data-tool="text" type="button">${t('pt_text')}</button>
+      <button class="ptool" data-tool="select" type="button">${t('pt_select')}</button>
+      ${isCost ? `<button class="ptool" data-tool="center" type="button">${t('pt_center')}</button>` : ''}
       <input type="color" id="pt-color" value="#4C97FF" title="${t('pt_color')}">
       <label class="paint-row">${t('pt_size')} <input type="range" id="pt-size" min="1" max="40" value="4"></label>
+      <button class="mbtn plain" id="pt-fliph" type="button" title="${t('pt_fliph')}">&#8646;</button>
+      <button class="mbtn plain" id="pt-flipv" type="button" title="${t('pt_flipv')}">&#8645;</button>
+      <button class="mbtn plain" id="pt-zout" type="button" title="${t('pt_zoomout')}">&#8722;</button>
+      <button class="mbtn plain" id="pt-zval" type="button" title="${t('pt_zoomreset')}">100%</button>
+      <button class="mbtn plain" id="pt-zin" type="button" title="${t('pt_zoomin')}">+</button>
       <button class="mbtn plain" id="pt-undo" type="button">${t('pt_undo')}</button>
       <button class="mbtn plain" id="pt-clear" type="button">${t('pt_clear')}</button>
     </div>
-    <div class="paint-wrap"><canvas id="paint-canvas" width="480" height="360"></canvas></div>
+    <div class="paint-wrap">
+      <canvas id="paint-canvas" width="480" height="360"></canvas>
+      <div class="sel-box" id="pt-selbox"></div>
+      ${isCost ? '<div class="center-mark" id="pt-centermark"><span>' + escapeHtml(t('pt_center')) + '</span></div>' : ''}
+    </div>
+    ${isCost ? '<div class="paint-row" style="margin:7px 2px 0" id="pt-hintrow">' + escapeHtml(t('pt_center_hint')) + '</div>' : ''}
     <div class="modal-actions">
       <button class="mbtn plain" id="pt-cancel" type="button">${t('cancel')}</button>
       <button class="mbtn primary" id="pt-save" type="button">${t('save')}</button>
     </div>`, 'wide');
   const canvas = $('#paint-canvas'), ctx = canvas.getContext('2d');
+  const wrap = canvas.parentElement;
   if (opts.initial) opts.initial(ctx);
   let tool = 'brush', color = '#4C97FF', size = 4, down = false, sx = 0, sy = 0, snapData = null;
+  let pzoom = 1, sel = null, selDrag = null, selMarq = null, lastP = null, textIn = null;
+  let center = { x: 240, y: 180 };
+  if (opts.center) center = { x: clamp(num(opts.center.x), 0, 480), y: clamp(num(opts.center.y), 0, 360) };
   const undoStack = [];
   const pos = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * 480 / r.width, y: (e.clientY - r.top) * 360 / r.height }; };
   const pushUndo = () => { undoStack.push(ctx.getImageData(0, 0, 480, 360)); if (undoStack.length > 25) undoStack.shift(); };
+  /* map canvas coords (0..480 / 0..360) to css pixels inside .paint-wrap */
+  const canvasK = () => {
+    const r = canvas.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    return { kx: r.width / 480, ky: r.height / 360, ox: r.left - wr.left, oy: r.top - wr.top };
+  };
+  const updateSelBox = () => {
+    const box = $('#pt-selbox'); if (!box) return;
+    if (!sel) { box.style.display = 'none'; return; }
+    const k = canvasK();
+    box.style.display = 'block';
+    box.style.left = (k.ox + sel.x * k.kx) + 'px';
+    box.style.top = (k.oy + sel.y * k.ky) + 'px';
+    box.style.width = (sel.w * k.kx) + 'px';
+    box.style.height = (sel.h * k.ky) + 'px';
+  };
+  const positionCenterMark = () => {
+    const cm = $('#pt-centermark'); if (!cm) return;
+    const k = canvasK();
+    cm.style.display = 'block';
+    cm.style.left = (k.ox + center.x * k.kx) + 'px';
+    cm.style.top = (k.oy + center.y * k.ky) + 'px';
+  };
+  /* text tool: inline input over the canvas, Enter commits */
+  const removeTextInput = commit => {
+    const inp = textIn; if (!inp) return;
+    textIn = null;
+    const v = inp.value, px = +inp.dataset.x, py = +inp.dataset.y;
+    inp.remove();
+    if (commit && v) {
+      pushUndo();
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.font = 'bold ' + Math.round(clamp(10 + size * 3, 12, 90)) + "px 'Segoe UI', Tahoma, sans-serif";
+      ctx.textBaseline = 'top';
+      ctx.fillText(v, px, py);
+      ctx.restore();
+    }
+  };
+  const openTextInput = p => {
+    removeTextInput(true);
+    const inp = document.createElement('input');
+    inp.className = 'ptext-in';
+    inp.dataset.x = p.x; inp.dataset.y = p.y;
+    const k = canvasK();
+    inp.style.left = (k.ox + p.x * k.kx) + 'px';
+    inp.style.top = (k.oy + p.y * k.ky - 15) + 'px';
+    wrap.appendChild(inp);
+    textIn = inp;
+    inp.addEventListener('pointerdown', ev => ev.stopPropagation());
+    inp.addEventListener('keydown', ev => {
+      ev.stopPropagation();
+      if (ev.key === 'Enter') removeTextInput(true);
+      else if (ev.key === 'Escape') removeTextInput(false);
+    });
+    inp.addEventListener('blur', () => removeTextInput(true));
+    setTimeout(() => inp.focus(), 0);
+  };
   $$('.ptool', card).forEach(b => b.addEventListener('click', () => {
+    removeTextInput(true);
     tool = b.dataset.tool;
+    sel = null; selDrag = null; selMarq = null; updateSelBox();
     $$('.ptool', card).forEach(x => x.classList.toggle('on', x === b));
+    const hint = $('#pt-hintrow');
+    if (hint) hint.textContent = (tool === 'center') ? t('pt_center_hint') : t('pt_sel_hint');
   }));
   $('#pt-color').addEventListener('input', e => { color = e.target.value; });
   $('#pt-size').addEventListener('input', e => { size = +e.target.value; });
-  $('#pt-undo').addEventListener('click', () => { const d = undoStack.pop(); if (d) ctx.putImageData(d, 0, 0); });
-  $('#pt-clear').addEventListener('click', () => { pushUndo(); ctx.clearRect(0, 0, 480, 360); });
+  $('#pt-undo').addEventListener('click', () => {
+    removeTextInput(false);
+    const d = undoStack.pop(); if (d) ctx.putImageData(d, 0, 0);
+    sel = null; updateSelBox();
+  });
+  $('#pt-clear').addEventListener('click', () => { pushUndo(); ctx.clearRect(0, 0, 480, 360); sel = null; updateSelBox(); });
+  /* flip the whole canvas horizontally / vertically */
+  const flipPaint = vert => {
+    removeTextInput(true);
+    pushUndo();
+    ctx.save();
+    if (vert) { ctx.translate(0, 360); ctx.scale(1, -1); center.y = 360 - center.y; }
+    else { ctx.translate(480, 0); ctx.scale(-1, 1); center.x = 480 - center.x; }
+    ctx.drawImage(canvas, 0, 0);
+    ctx.restore();
+    sel = null; updateSelBox(); positionCenterMark();
+  };
+  $('#pt-fliph').addEventListener('click', () => flipPaint(false));
+  $('#pt-flipv').addEventListener('click', () => flipPaint(true));
+  /* canvas zoom */
+  const applyPZoom = () => {
+    canvas.style.width = Math.round(480 * pzoom) + 'px';
+    const zv = $('#pt-zval'); if (zv) zv.textContent = Math.round(pzoom * 100) + '%';
+    positionCenterMark(); updateSelBox();
+  };
+  $('#pt-zin').addEventListener('click', () => { pzoom = clamp(Math.round((pzoom + 0.5) * 10) / 10, 1, 4); applyPZoom(); });
+  $('#pt-zout').addEventListener('click', () => { pzoom = clamp(Math.round((pzoom - 0.5) * 10) / 10, 1, 4); applyPZoom(); });
+  $('#pt-zval').addEventListener('click', () => { pzoom = 1; applyPZoom(); });
   const strokeSeg = (a, b) => {
     ctx.globalCompositeOperation = (tool === 'eraser') ? 'destination-out' : 'source-over';
     ctx.strokeStyle = color; ctx.lineWidth = size;
@@ -3750,8 +4479,25 @@ function openPaintEditor(opts) {
   canvas.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
     e.preventDefault();
-    if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
     const p = pos(e);
+    lastP = p;
+    if (tool === 'text') { openTextInput(p); return; }
+    if (tool === 'center') { center = { x: clamp(p.x, 0, 480), y: clamp(p.y, 0, 360) }; positionCenterMark(); return; }
+    if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+    if (tool === 'select') {
+      if (sel && p.x >= sel.x && p.x <= sel.x + sel.w && p.y >= sel.y && p.y <= sel.y + sel.h) {
+        /* start moving the selected pixels */
+        pushUndo();
+        ctx.clearRect(sel.x, sel.y, sel.w, sel.h);
+        selDrag = { dx: p.x - sel.x, dy: p.y - sel.y, base: ctx.getImageData(0, 0, 480, 360) };
+      } else {
+        sel = null; selDrag = null;
+        selMarq = { x0: p.x, y0: p.y };
+        updateSelBox();
+      }
+      down = true;
+      return;
+    }
     down = true; sx = p.x; sy = p.y;
     pushUndo();
     if (tool === 'fill') { floodFill(ctx, Math.floor(p.x), Math.floor(p.y), color); down = false; return; }
@@ -3759,18 +4505,55 @@ function openPaintEditor(opts) {
     if (tool === 'brush' || tool === 'eraser') strokeSeg(p, p);
   });
   canvas.addEventListener('pointermove', e => {
-    if (!down) return;
     const p = pos(e);
+    lastP = p;
+    if (!down) return;
+    if (tool === 'select') {
+      if (selDrag) {
+        ctx.putImageData(selDrag.base, 0, 0);
+        sel.x = clamp(Math.round(p.x - selDrag.dx), 0, 480 - sel.w);
+        sel.y = clamp(Math.round(p.y - selDrag.dy), 0, 360 - sel.h);
+        ctx.putImageData(sel.data, sel.x, sel.y);
+        updateSelBox();
+      } else if (selMarq) {
+        const box = $('#pt-selbox'), k = canvasK();
+        const x = Math.min(selMarq.x0, p.x), y = Math.min(selMarq.y0, p.y);
+        const w = Math.abs(p.x - selMarq.x0), h = Math.abs(p.y - selMarq.y0);
+        if (box) {
+          box.style.display = 'block';
+          box.style.left = (k.ox + x * k.kx) + 'px'; box.style.top = (k.oy + y * k.ky) + 'px';
+          box.style.width = (w * k.kx) + 'px'; box.style.height = (h * k.ky) + 'px';
+        }
+      }
+      return;
+    }
     if (tool === 'brush' || tool === 'eraser') { strokeSeg({ x: sx, y: sy }, p); sx = p.x; sy = p.y; }
     else { if (snapData) ctx.putImageData(snapData, 0, 0); drawShape({ x: sx, y: sy }, p); }
   });
-  window.addEventListener('pointerup', () => { if (down) { down = false; snapData = null; } });
+  window.addEventListener('pointerup', () => {
+    if (!down) return;
+    down = false; snapData = null;
+    if (tool === 'select') {
+      if (selDrag) { selDrag = null; }
+      else if (selMarq && lastP) {
+        const x = clamp(Math.round(Math.min(selMarq.x0, lastP.x)), 0, 479);
+        const y = clamp(Math.round(Math.min(selMarq.y0, lastP.y)), 0, 359);
+        const w = clamp(Math.round(Math.abs(lastP.x - selMarq.x0)) || 1, 1, 480 - x);
+        const h = clamp(Math.round(Math.abs(lastP.y - selMarq.y0)) || 1, 1, 360 - y);
+        sel = { x, y, w, h, data: ctx.getImageData(x, y, w, h) };
+        selMarq = null;
+        updateSelBox();
+      }
+    }
+  });
   $('#pt-cancel').addEventListener('click', closeModal);
   $('#pt-save').addEventListener('click', () => {
+    removeTextInput(true);
     const url = canvas.toDataURL('image/png');
     closeModal();
-    opts.onSave(url);
+    opts.onSave(url, { x: Math.round(center.x), y: Math.round(center.y) });
   });
+  applyPZoom();
 }
 function floodFill(ctx, x, y, hex) {
   if (x < 0 || y < 0 || x >= 480 || y >= 360) return;
@@ -3805,10 +4588,13 @@ function paintNewCostume() {
   if (!selected || selected.isStage) return;
   openPaintEditor({
     title: t('pt_newcostume'),
-    onSave: url => {
+    isCostume: true,
+    onSave: (url, c) => {
       const pre = snapshot();
       const sp = selected;
-      sp.costumes.push(mkCostumeFromURL('costume' + (sp.costumes.length + 1), url, 480, 360));
+      const cos = mkCostumeFromURL('costume' + (sp.costumes.length + 1), url, 480, 360);
+      if (c) { cos.cx = c.x; cos.cy = c.y; }
+      sp.costumes.push(cos);
       sp.custom = true;
       renderCostumesPane();
       if (snapshot() !== pre) pushHistory(pre);
@@ -3818,20 +4604,25 @@ function paintNewCostume() {
 function paintEditCostume(i) {
   const sp = selected; if (!sp || sp.isStage) return;
   const cos = sp.costumes[i]; if (!cos) return;
+  const k0 = Math.min(480 / cos.w, 360 / cos.h, 1);
+  const offX = (480 - cos.w * k0) / 2, offY = (360 - cos.h * k0) / 2;
   openPaintEditor({
     title: tf('pt_editor', { x: cos.name }),
+    isCostume: true,
+    center: { x: offX + cosCx(cos) * k0, y: offY + cosCy(cos) * k0 },
     initial: ctx => {
       const draw = () => {
-        const k = Math.min(480 / cos.w, 360 / cos.h, 1);
-        ctx.drawImage(cos.img, (480 - cos.w * k) / 2, (360 - cos.h * k) / 2, cos.w * k, cos.h * k);
+        ctx.drawImage(cos.img, offX, offY, cos.w * k0, cos.h * k0);
       };
       if (cos.img.complete && cos.img.naturalWidth) draw(); else cos.img.onload = draw;
     },
-    onSave: url => {
+    onSave: (url, c) => {
       const pre = snapshot();
       cos.url = url;
       cos.img = new Image(); cos.img.src = url;
-      cos.w = 480; cos.h = 360; cos.mask = null;
+      cos.w = 480; cos.h = 360;
+      if (c) { cos.cx = c.x; cos.cy = c.y; }
+      cos.mask = null;
       sp.custom = true;
       renderCostumesPane();
       if (snapshot() !== pre) pushHistory(pre);
@@ -3842,7 +4633,7 @@ function duplicateCostume(i) {
   const sp = selected; if (!sp || sp.isStage) return;
   const c = sp.costumes[i]; if (!c) return;
   const pre = snapshot();
-  sp.costumes.splice(i + 1, 0, { name: uniqueCostumeName(sp, c.name), url: c.url, svg: c.svg, img: c.img, w: c.w, h: c.h, mask: null });
+  sp.costumes.splice(i + 1, 0, { name: uniqueCostumeName(sp, c.name), url: c.url, svg: c.svg, img: c.img, w: c.w, h: c.h, cx: c.cx, cy: c.cy, mask: null });
   sp.custom = true;
   renderCostumesPane();
   if (snapshot() !== pre) pushHistory(pre);
@@ -3952,14 +4743,27 @@ function init() {
   $('#logo-flag').innerHTML = ICONS.flag;
   $('#projname').addEventListener('change', () => { project.name = $('#projname').value.trim() || t('untitled'); });
   document.addEventListener('pointerdown', () => { ac(); }, { once: true });
-  let restored = false;
-  try {
-    const saved = localStorage.getItem(AS_KEY);
-    if (saved) { loadProject(JSON.parse(saved)); restored = true; }
-  } catch (e) {}
-  if (!restored) loadProject(SAMPLE_PROJECT());
+  if (window.__PLAYER__) {
+    /* standalone exported player: editor chrome is hidden via body.player */
+    document.body.classList.add('player');
+    try { loadProject(window.__PLAYER__); }
+    catch (e) { loadProject(SAMPLE_PROJECT()); }
+    if (project.name) document.title = project.name;
+  } else {
+    let restored = false;
+    try {
+      const saved = localStorage.getItem(AS_KEY);
+      if (saved) { loadProject(JSON.parse(saved)); restored = true; }
+    } catch (e) {}
+    if (!restored) loadProject(SAMPLE_PROJECT());
+  }
   renderSpritePane();
   select(project.sprites[0] || project.stage);
+  /* mobile: collapsible panels (stage / sprites / blocks) */
+  [['#fold-stage', '#stage-panel'], ['#fold-sprites', '#sprite-panel'], ['#fold-left', '#left']].forEach(pair => {
+    const b = $(pair[0]), p = $(pair[1]);
+    if (b && p) b.addEventListener('click', () => p.classList.toggle('collapsed'));
+  });
   requestAnimationFrame(loop);
 }
 init();
